@@ -1,0 +1,32 @@
+package dev.poliakov.arbitrage.app.ui.screens.arbitrageScreen.models
+
+enum class SortingOrder {
+    IncreasingFundingTime,
+    DescendingFundingTime,
+    IncreasingFunding,
+    DescendingFunding,
+    IncreasingFunding8h,
+    DescendingFunding8h,
+    IncreasingSpread,
+    DescendingSpread,
+    IncreasingFunding24h,
+    DescendingFunding24h,
+    IncreasingStabilityRate24h,
+    DescendingStabilityRate24h,
+    IncreasingFunding2d,
+    DescendingFunding2d,
+    IncreasingStabilityRate2d,
+    DescendingStabilityRate2d,
+    IncreasingFunding3d,
+    DescendingFunding3d,
+    IncreasingStabilityRate3d,
+    DescendingStabilityRate3d,
+    IncreasingFunding7d,
+    DescendingFunding7d,
+    IncreasingStabilityRate7d,
+    DescendingStabilityRate7d,
+    IncreasingFunding14d,
+    DescendingFunding14d,
+    IncreasingStabilityRate14d,
+    DescendingStabilityRate14d
+}

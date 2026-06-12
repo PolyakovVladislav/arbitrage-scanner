@@ -1,0 +1,29 @@
+CREATE TABLE pinned_exchange_pair (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    token TEXT NOT NULL,
+    exchangeName1 TEXT NOT NULL,
+    positionTypeExchange1 TEXT NOT NULL,
+    exchangeName2 TEXT NOT NULL,
+    positionTypeExchange2 TEXT NOT NULL,
+    UNIQUE(token, exchangeName1, positionTypeExchange1, exchangeName2, positionTypeExchange2)
+);
+
+insertPinnedExchangePair:
+INSERT OR REPLACE INTO pinned_exchange_pair (
+    id,
+    token,
+    exchangeName1,
+    positionTypeExchange1,
+    exchangeName2,
+    positionTypeExchange2
+) VALUES (?, ?, ?, ?, ?, ?);
+
+getAllPinnedExchangePairs:
+SELECT * FROM pinned_exchange_pair ORDER BY id ASC;
+
+deletePinnedExchangePairById:
+DELETE FROM pinned_exchange_pair WHERE id = ?;
+
+lastInsertRowId:
+SELECT last_insert_rowid();
+

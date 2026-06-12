@@ -1,0 +1,35 @@
+CREATE TABLE alarm_triggered_records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    alarmConditionId INTEGER NOT NULL,
+    token TEXT NOT NULL,
+    exchangeOne TEXT NOT NULL,
+    exchangeOnePositionType TEXT NOT NULL,
+    exchangeTwo TEXT NOT NULL,
+    exchangeTwoPositionType TEXT NOT NULL,
+    timestamp INTEGER NOT NULL,
+    fundingSpread REAL,
+    spread REAL NOT NULL
+);
+
+insertAlarmTriggeredRecord:
+INSERT OR REPLACE INTO alarm_triggered_records (
+    id,
+    alarmConditionId,
+    token,
+    exchangeOne,
+    exchangeOnePositionType,
+    exchangeTwo,
+    exchangeTwoPositionType,
+    timestamp,
+    fundingSpread,
+    spread
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+getAllRecords:
+SELECT * FROM alarm_triggered_records ORDER BY timestamp DESC;
+
+deleteById:
+DELETE FROM alarm_triggered_records WHERE id = ?;
+
+
+

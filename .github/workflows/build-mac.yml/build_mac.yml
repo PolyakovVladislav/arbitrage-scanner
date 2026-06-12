@@ -1,0 +1,41 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: murine
+          java-version: '23'
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Read version from build.gradle.kts
+        id: version
+        run: |
+          APP_VERSION=$(grep 'val desktopAppVersion' desktopApp/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          SHARED_VERSION=$(grep 'val sharedModuleVersion' shared/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          FULL_VERSION="${APP_VERSION}+shared.${SHARED_VERSION}"
+          echo "full=$FULL_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build DMG
+        run: ./gradlew :desktopApp:packageDmg --stacktrace
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arbitrage-${{ steps.version.outputs.full }}-macos
+          path: desktopApp/build/compose/binaries/main/dmg/*.dmg
+          if-no-files-found: error

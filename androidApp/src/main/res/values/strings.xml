@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">Arbitrage</string>
+    <string name="market_data_update_frequency">Market data update frequency</string>
+    <string name="funding_spread_condition">Funding spread condition:</string>
+    <string name="spread_condition">Spread condition:</string>
+    <string name="percent_symbol">%</string>
+    <string name="save">Save</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="funding_data_update_frequency">Funding data update frequency</string>
+    <string name="alarm_spread_and_funding_spread_triggered_message">\nFunding spread = %1$s (expected %2$s %3$s)\nSpread = %4$s (expected %5$s %6$s)</string>
+    <string name="alarm_funding_spread_triggered_message">Funding spread = %1$s (expected %2$s %3$s)</string>
+    <string name="alarm_spread_triggered_message">Spread = %1$s (expected %2$s %3$s)</string>
+    <string name="fetching_working_in_background">Fetching working in background</string>
+    <string name="arbitrage_service">Arbitrage Service</string>
+    <string name="funding_24h">Funding 24h</string>
+    <string name="funding_2d">Funding 2d</string>
+    <string name="funding_3d">Funding 3d</string>
+    <string name="funding_7d">Funding 7d</string>
+    <string name="funding_14d">Funding 14d</string>
+    <string name="spread">Spread</string>
+    <string name="funding_spread">Funding spread</string>
+    <string name="next_funding">Next funding</string>
+    <string name="funding_time">Funding time</string>
+    <string name="funding">Funding</string>
+    <string name="exchange">Exchange</string>
+    <string name="token">Token</string>
+    <string name="stability_rate_24h">Stability rate 24h</string>
+    <string name="stability_rate_2d">Stability rate 2d</string>
+    <string name="stability_rate_3d">Stability rate 3d</string>
+    <string name="stability_rate_7d">Stability rate 7d</string>
+    <string name="stability_rate_14d">Stability rate 14d</string>
+    <string name="search">Search</string>
+    <string name="tokens">Tokens</string>
+    <string name="excluded_tokens">Excluded tokens</string>
+    <string name="any">Any</string>
+    <string name="exchange_filter">Exchange filter</string>
+    <string name="fund_8h">Fund 8h</string>
+    <string name="open_spread">Open spread</string>
+    <string name="close_spread">Close spread</string>
+    <string name="time_rate">Time rate</string>
+    <string name="amount_24h">Amount 24h</string>
+    <string name="volume_24h">Volume 24h</string>
+    <string name="ask">Ask</string>
+    <string name="bid">Bid</string>
+    <string name="realtime_spreads">Realtime spreads</string>
+    <string name="history_spreads">History spreads</string>
+    <string name="limits">Limits</string>
+    <string name="limits_usdt">Limits, USDT</string>
+    <string name="limit">Limit</string>
+    <string name="time">Time</string>
+    <string name="amount">Amount</string>
+    <string name="trade_24h">Trade 24h</string>
+    <string name="bingx_api_section_title">BingX API (for limits fetch)</string>
+    <string name="public_key_label">Public key</string>
+    <string name="secret_key_label">Secret key</string>
+</resources>

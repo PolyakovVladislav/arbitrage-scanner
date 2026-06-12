@@ -1,0 +1,79 @@
+CREATE TABLE funding_history_meta (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    exchangeName TEXT NOT NULL,
+    token TEXT NOT NULL,
+    updateTimestamp INTEGER NOT NULL,
+    earliestSettleTimeSeen INTEGER,
+    isEarliestSettleTimeInitial INTEGER NOT NULL,
+    UNIQUE(exchangeName, token)
+);
+
+CREATE TABLE funding_history_item (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    exchangeName TEXT NOT NULL,
+    token TEXT NOT NULL,
+    settleTime INTEGER NOT NULL,
+    cycle INTEGER NOT NULL,
+    rate REAL NOT NULL,
+    UNIQUE(exchangeName, token, settleTime)
+);
+
+upsertMeta:
+INSERT OR REPLACE INTO funding_history_meta (
+    id,
+    exchangeName,
+    token,
+    updateTimestamp,
+    earliestSettleTimeSeen,
+    isEarliestSettleTimeInitial
+)
+VALUES (
+    (SELECT id FROM funding_history_meta WHERE exchangeName = :exchangeName AND token = :token),
+    :exchangeName,
+    :token,
+    :updateTimestamp,
+    :earliestSettleTimeSeen,
+    :isEarliestSettleTimeInitial
+);
+
+getMeta:
+SELECT * FROM funding_history_meta WHERE exchangeName = ? AND token = ?;
+
+getAllMeta:
+SELECT * FROM funding_history_meta;
+
+deleteAllMeta:
+DELETE FROM funding_history_meta;
+
+deleteMetaWithNoItems:
+DELETE FROM funding_history_meta
+WHERE NOT EXISTS (
+    SELECT 1 FROM funding_history_item
+    WHERE funding_history_item.exchangeName = funding_history_meta.exchangeName
+      AND funding_history_item.token = funding_history_meta.token
+);
+
+insertItem:
+INSERT OR IGNORE INTO funding_history_item (
+    exchangeName,
+    token,
+    settleTime,
+    cycle,
+    rate
+)
+VALUES (?, ?, ?, ?, ?);
+
+getItems:
+SELECT * FROM funding_history_item WHERE exchangeName = ? AND token = ? ORDER BY settleTime DESC;
+
+getAllItems:
+SELECT * FROM funding_history_item ORDER BY settleTime DESC;
+
+deleteAllItems:
+DELETE FROM funding_history_item;
+
+deleteOldItems:
+DELETE FROM funding_history_item WHERE settleTime < ?;
+
+deleteOldItemsForExchange:
+DELETE FROM funding_history_item WHERE exchangeName = ? AND settleTime < ?;

@@ -1,0 +1,40 @@
+CREATE TABLE alarm_conditions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    isEnabled INTEGER NOT NULL,
+    tokenList TEXT NOT NULL,
+    exchangeList TEXT NOT NULL,
+    fundingSpreadConditionValue REAL NOT NULL,
+    fundingSpreadMathCondition TEXT NOT NULL,
+    fundingSpreadConditionEnabled INTEGER NOT NULL,
+    fundingAndSpreadCondition TEXT NOT NULL,
+    spreadConditionValue REAL NOT NULL,
+    spreadMathCondition TEXT NOT NULL,
+    spreadConditionEnabled INTEGER NOT NULL
+);
+
+insertAlarmCondition:
+INSERT OR REPLACE INTO alarm_conditions (
+    id,
+    isEnabled,
+    tokenList,
+    exchangeList,
+    fundingSpreadConditionValue,
+    fundingSpreadMathCondition,
+    fundingSpreadConditionEnabled,
+    fundingAndSpreadCondition,
+    spreadConditionValue,
+    spreadMathCondition,
+    spreadConditionEnabled
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteAlarmCondition:
+DELETE FROM alarm_conditions WHERE id = ?;
+
+updateAlarmEnabled:
+UPDATE alarm_conditions SET isEnabled = ? WHERE id = ?;
+
+getAllAlarms:
+SELECT * FROM alarm_conditions;
+
+
+

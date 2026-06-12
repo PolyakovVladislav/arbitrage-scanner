@@ -1,0 +1,40 @@
+CREATE TABLE limits_cache (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    token TEXT NOT NULL,
+    exchangeName TEXT NOT NULL,
+    limitLong REAL NOT NULL,
+    limitShort REAL NOT NULL,
+    timestamp INTEGER NOT NULL,
+    UNIQUE(token, exchangeName)
+);
+
+CREATE INDEX limits_cache_token_exchange ON limits_cache(token, exchangeName);
+
+insertLimitsCache:
+INSERT OR REPLACE INTO limits_cache (
+    id,
+    token,
+    exchangeName,
+    limitLong,
+    limitShort,
+    timestamp
+) VALUES (?, ?, ?, ?, ?, ?);
+
+getAllLimitsCache:
+SELECT * FROM limits_cache;
+
+getLimitsCacheByToken:
+SELECT * FROM limits_cache WHERE token = ?;
+
+getLimitsCacheByExchange:
+SELECT * FROM limits_cache WHERE exchangeName = ?;
+
+getLimitsCacheByTokenAndExchange:
+SELECT * FROM limits_cache WHERE token = ? AND exchangeName = ?;
+
+clearLimitsCache:
+DELETE FROM limits_cache;
+
+deleteLimitsCacheByIds:
+DELETE FROM limits_cache WHERE id IN ?;
+

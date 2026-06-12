@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_notification_channel_id">default_notification_channel_id</string>
+    <string name="default_notification_channel_name">Arbitrage</string>
+    <string name="default_notification_channel_description">Arbitrage notifications</string>
+
+    <string name="alarm_notification_channel_id">alarm_notification_channel_id</string>
+    <string name="alarm_notification_channel_name">Alarms</string>
+    <string name="alarm_notification_channel_description">Alarm notifications</string>
+</resources>

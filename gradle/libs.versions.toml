@@ -1,0 +1,129 @@
+[versions]
+apiGate = "7.1.8"
+activityCompose = "1.12.4"
+agp = "8.12.0"
+composeBom = "2026.02.01"
+composeIconsExtended = "1.7.8"
+crashlytics = "3.0.6"
+datastore = "1.2.1"
+di-hilt = "2.59.2"
+di-hilt-compiler = "1.3.0"
+di-hilt-navigationCompose = "1.3.0"
+coreKtx = "1.17.0"
+datetime = "0.6.2"
+datetimeStrict = { strictly = "0.6.2" }
+firebaseBom = "34.10.0"
+googleServices = "4.4.4"
+json = "20251224"
+kotlinxSerializationJson = "1.10.0"
+mpandroidchart = "v3.1.0"
+navigation = "2.9.7"
+navigation-mpp = "2.9.2"
+kotlin = "2.2.20"
+ksp = "2.2.20-2.0.3"
+lifecycle = "2.10.0"
+okhttp = "5.3.2"
+room = "2.8.2"
+sqldelight = "2.2.1"
+timber = "5.0.1"
+workRuntime = "2.11.1"
+koin = "4.1.1"
+koinAndroid = "4.1.1"
+composeMultiplatform = "1.10.2"
+kotlinxCoroutines = "1.10.2"
+leakCanary = "2.14"
+slf4j = "2.0.17"
+vico = "2.4.3"
+
+[libraries]
+api-gate = { module = "io.gate:gate-api", version.ref = "apiGate" }
+
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-service = { group = "androidx.lifecycle", name = "lifecycle-service", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version = "2.8.2" }
+
+androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+
+androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-ui-iconsExtended = { module = "androidx.compose.material:material-icons-extended", version.ref = "composeIconsExtended" }
+androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+
+androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntime" }
+androidx-work-hilt = { module = "androidx.hilt:hilt-work", version.ref = "di-hilt-compiler" }
+
+di-androidx-hilt-compiler = { module = "androidx.hilt:hilt-compiler", version.ref = "di-hilt-compiler" }
+di-hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "di-hilt" }
+di-hilt-android-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "di-hilt" }
+di-hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "di-hilt" }
+
+datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "datastore" }
+datastore-core-okio = { module = "androidx.datastore:datastore-core-okio", version.ref = "datastore" }
+datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
+
+datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+datetime-strict = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetimeStrict" }
+datetime-jvm-strict = { module = "org.jetbrains.kotlinx:kotlinx-datetime-jvm", version.ref = "datetimeStrict" }
+
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-analytics-ktx = { module = "com.google.firebase:firebase-analytics-ktx" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-config = { module = "com.google.firebase:firebase-config" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-crashlytics-ktx = { module = "com.google.firebase:firebase-crashlytics-ktx" }
+
+firebase-firestore = { module = "com.google.firebase:firebase-firestore" }
+
+json = { module = "org.json:json", version.ref = "json" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+
+philjay-mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "mpandroidchart" }
+
+navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+navigation-compose-mpp = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation-mpp" }
+navigation-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
+navigation-compose-hilt = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "di-hilt-navigationCompose" }
+
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+
+sqldelight-android-driver = { module = "app.cash.sqldelight:android-driver", version.ref = "sqldelight" }
+sqldelight-sqlite-driver = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "sqldelight" }
+sqldelight-coroutines-extensions = { module = "app.cash.sqldelight:coroutines-extensions", version.ref = "sqldelight" }
+sqldelight-runtime = { module = "app.cash.sqldelight:runtime", version.ref = "sqldelight" }
+
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+
+leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakCanary" }
+
+timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+vico-multiplatform = { module = "com.patrykandpatrick.vico:multiplatform", version.ref = "vico" }
+
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koinAndroid" }
+koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koinAndroid" }
+koin-androidx-workmanager = { module = "io.insert-koin:koin-androidx-workmanager", version.ref = "koinAndroid" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "crashlytics" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "di-hilt" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+

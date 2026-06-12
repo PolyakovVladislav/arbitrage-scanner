@@ -1,0 +1,42 @@
+CREATE TABLE funding_cache (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    token TEXT NOT NULL,
+    exchangeName TEXT NOT NULL,
+    fundingRate REAL NOT NULL,
+    fundingCycle INTEGER NOT NULL,
+    nextSettleTime INTEGER NOT NULL,
+    timestamp INTEGER NOT NULL,
+    UNIQUE(token, exchangeName)
+);
+
+CREATE INDEX funding_cache_token_exchange ON funding_cache(token, exchangeName);
+
+insertFundingCache:
+INSERT OR REPLACE INTO funding_cache (
+    id,
+    token,
+    exchangeName,
+    fundingRate,
+    fundingCycle,
+    nextSettleTime,
+    timestamp
+) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+getAllFundingCache:
+SELECT * FROM funding_cache;
+
+getFundingCacheByToken:
+SELECT * FROM funding_cache WHERE token = ?;
+
+getFundingCacheByExchange:
+SELECT * FROM funding_cache WHERE exchangeName = ?;
+
+getFundingCacheByTokenAndExchange:
+SELECT * FROM funding_cache WHERE token = ? AND exchangeName = ?;
+
+clearFundingCache:
+DELETE FROM funding_cache;
+
+deleteFundingCacheByIds:
+DELETE FROM funding_cache WHERE id IN ?;
+
